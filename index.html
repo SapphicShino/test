@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Princess 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hot-pink: #ff6b9d;
+            --soft-pink: #ffdae9;
+            --white-pink: #fff5f8;
+            --text-color: #8a4a5e;
+            --dot-color: rgba(255, 107, 157, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: url('https://cur.cursors-4u.net/symbols/sym-9/sym847.cur'), auto;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--white-pink);
+            background-image: radial-gradient(var(--dot-color) 2px, transparent 2px);
+            background-size: 40px 40px;
+            color: var(--text-color);
+            overflow: hidden; /* Keeps it full screen / no scroll */
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Full Screen Slide Containers */
+        #container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.9) translateY(20px);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Decoration Elements */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.15);
+            border: 4px solid white;
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            color: var(--hot-pink);
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--hot-pink);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 8px 0px #d44d7b;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 11px 0px #d44d7b;
+            background: #ff85ae;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0px #d44d7b;
+        }
+
+        /* Quiz UI */
+        .quiz-option {
+            width: 100%;
+            background: white;
+            border: 2px solid var(--soft-pink);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .quiz-option:hover {
+            background: var(--soft-pink);
+            border-color: var(--hot-pink);
+        }
+
+        /* Particle Text Styles */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: flyUp 1.5s forwards ease-out;
+            font-weight: bold;
+            z-index: 9999;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+        }
+
+        /* Mini Game */
+        #game-board {
+            width: 100%;
+            height: 300px;
+            background: var(--soft-pink);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .target {
+            position: absolute;
+            font-size: 40px;
+            cursor: pointer;
+            animation: pulse 0.5s infinite;
+        }
+
+        /* Hidden Music Player */
+        #music-wrap {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body onclick="spawnParticles(event)">
+
+    <div id="music-wrap">
+        <div id="player"></div>
+        <button class="btn" onclick="toggleMusic()" style="padding: 10px 20px; font-size: 0.8rem;">🎵 Toggle Music</button>
+    </div>
+
+    <div id="container">
+        
+        <section class="slide active" id="s0">
+            <div class="glass-card">
+                <div style="font-size: 80px;">🎀</div>
+                <h1>Hi Beautiful!</h1>
+                <p>I built this little world just for you because you deserve all the effort in the world. Ready to see what's inside?</p>
+                <button class="btn" onclick="goTo(1)">Open My Heart 💖</button>
+            </div>
+        </section>
+
+        <section class="slide" id="s1">
+            <div class="glass-card">
+                <h1>Letter #1</h1>
+                <p>From the moment you introduced me to your favorite music, I knew you were special. Every beat of "Tsunami" reminds me of how lucky I am to have you.</p>
+                <button class="btn" onclick="goTo(2)">Next Page ✨</button>
+            </div>
+        </section>
+
+        <section class="slide" id="s2">
+            <div class="glass-card">
+                <h1>Letter #2</h1>
+                <p>I love our late-night gaming sessions. Whether we win or lose in Valorant, I always feel like I've won because I'm playing with you.</p>
+                <button class="btn" onclick="goTo(3)">Next Page ✨</button>
+            </div>
+        </section>
+
+        <section class="slide" id="s3">
+            <div class="glass-card">
+                <h1>Letter #3</h1>
+                <p>Your laugh is my favorite sound. It's cuter than any cat video, and I hope I can make you laugh every single day we're together.</p>
+                <button class="btn" onclick="goTo(4)">Next Page ✨</button>
+            </div>
+        </section>
+
+        <section class="slide" id="s4">
+            <div class="glass-card">
+                <h1>Letter #4</h1>
+                <p>You are my "Seyang," my "Zia," and my "Baby." No matter what I call you, you are the most important person in my life.</p>
+                <button class="btn" onclick="goTo(5)">Next Page ✨</button>
+            </div>
+        </section>
+
+        <section class="slide" id="s5">
+            <div class="glass-card">
+                <h1>Letter #5</h1>
+                <p>Thank you for being my peace. When the world gets too loud, just thinking about you makes everything quiet and perfect again.</p>
+                <button class="btn" onclick="goTo(6)">Next Page ✨</button>
+            </div>
+        </section>
+
+        <section class="slide" id="s6">
+            <div class="glass-card">
+                <h1>Letter #6</h1>
+                <p>I promise to always listen to your music recommendations, to protect you in games, and to love you more with every passing second.</p>
+                <button class="btn" onclick="goTo(7)">Next Page ✨</button>
+            </div>
+        </section>
+
+        <section class="slide" id="s7">
+            <div class="glass-card">
+                <h1>Letter #7</h1>
+                <p>I love you more than all the stars. You are my forever and always. Ready for a challenge, my love?</p>
+                <button class="btn" onclick="goTo(8)">Take the Quiz! 🎮</button>
+            </div>
+        </section>
+
+        <section class="slide" id="s8">
+            <div class="glass-card">
+                <h1 id="q-title">The "Us" Quiz</h1>
+                <p id="q-text">Loading question...</p>
+                <div id="q-options"></div>
+            </div>
+        </section>
+
+        <section class="slide" id="s9">
+            <div class="glass-card">
+                <h1>Catch My Love!</h1>
+                <p>Score: <span id="score">0</span>/10</p>
+                <div id="game-board"></div>
+                <p>Catch 10 hearts to finish!</p>
+            </div>
+        </section>
+
+        <section class="slide" id="s10">
+            <div class="glass-card">
+                <h1>You Win My Heart! 🏆</h1>
+                <p>You're the smartest, cutest, and bestest girlfriend ever. I love you so much!</p>
+                <div style="font-size: 50px; margin-bottom: 20px;">🧸🍭🧁🌸</div>
+                <button class="btn" onclick="location.reload()">Restart Journey 🔄</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- NAVIGATION LOGIC ---
+        let currentSlide = 0;
+        function goTo(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+            currentSlide = n;
+            
+            if(n === 8) startQuiz();
+            if(n === 9) startGame();
+
+            // Auto-play music on first click if possible
+            if(player && player.playVideo) player.playVideo();
+        }
+
+        // --- PARTICLE LOGIC ---
+        function spawnParticles(e) {
+            const phrases = ["❤️", "💖", "🌸", "< Seyang! 3", "< Zia! 3", "< Baby! 3"];
+            for(let i = 0; i < 3; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+                p.style.left = e.clientX + 'px';
+                p.style.top = e.clientY + 'px';
+                p.style.color = `hsl(${Math.random() * 50 + 330}, 100%, 70%)`;
+                p.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1500);
+            }
+        }
+
+        // --- QUIZ LOGIC ---
+        const questions = [
+            { q: "When's my birthday?", a: ["January 5", "December 7", "June 22", "January 3"], correct: 3 },
+            { q: "What is my favourite valorant agent?", a: ["Neon", "Chamber", "Clove", "Jett"], correct: 3 },
+            { q: "What is my favourite phrases?", a: ["Big horse meat", "Sierra Madre", "67", "All of the above"], correct: 3 },
+            { q: "What is my favorite animal?", a: ["You", "Cats", "Dogs", "Penguins"], correct: 0, msg: "I love all of them but i love you more" },
+            { q: "What is the first song you introduced to me?", a: ["Tsunami - Niki", "Autumn - Niki", "67 Rizzmas", "Big horsemeat"], correct: 0 }
+        ];
+
+        let qIdx = 0;
+        function startQuiz() {
+            if(qIdx >= questions.length) { goTo(9); return; }
+            const data = questions[qIdx];
+            document.getElementById('q-text').innerText = data.q;
+            const optCont = document.getElementById('q-options');
+            optCont.innerHTML = '';
+            
+            data.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    if(i === data.correct) {
+                        if(data.msg) alert(data.msg);
+                        qIdx++;
+                        startQuiz();
+                    } else {
+                        alert("Wrong! Try again, my princess! ❤️");
+                    }
+                };
+                optCont.appendChild(btn);
+            });
+        }
+
+        // --- MINI GAME LOGIC ---
+        let score = 0;
+        function startGame() {
+            const board = document.getElementById('game-board');
+            const spawn = () => {
+                if(score >= 10 || currentSlide !== 9) return;
+                const heart = document.createElement('div');
+                heart.className = 'target';
+                heart.innerText = '💗';
+                heart.style.left = Math.random() * 80 + 10 + '%';
+                heart.style.top = Math.random() * 80 + 10 + '%';
+                heart.onclick = () => {
+                    score++;
+                    document.getElementById('score').innerText = score;
+                    heart.remove();
+                    if(score >= 10) goTo(10);
+                    else spawn();
+                };
+                board.appendChild(heart);
+                setTimeout(() => { if(heart.parentNode) heart.remove(); spawn(); }, 1500);
+            };
+            spawn();
+        }
+
+        // --- YOUTUBE PLAYER API ---
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0',
+                width: '0',
+                videoId: 'KZG1PO9Crh8',
+                playerVars: { 'autoplay': 1, 'loop': 1, 'playlist': 'KZG1PO9Crh8' },
+                events: { 'onReady': (event) => event.target.setVolume(50) }
+            });
+        }
+
+        function toggleMusic() {
+            const state = player.getPlayerState();
+            if (state == 1) player.pauseVideo();
+            else player.playVideo();
+        }
+    </script>
+</body>
+</html>
